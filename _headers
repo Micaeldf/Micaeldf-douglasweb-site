@@ -1,0 +1,54 @@
+# Netlify - cabecalhos de seguranca e cache
+# Este arquivo e lido automaticamente pelo Netlify no deploy.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Imagens: cache longo (as capturas quase nunca mudam)
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# HTML: sempre revalidado (o site muda com frequencia)
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/clinicas/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sites/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/proposta/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/proposta/exemplo/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS e JS: cache curto (mudam a cada ajuste)
+/styles.css
+  Cache-Control: public, max-age=3600
+
+/script.js
+  Cache-Control: public, max-age=3600
+
+/clinicas/styles.css
+  Cache-Control: public, max-age=3600
+
+/clinicas/script.js
+  Cache-Control: public, max-age=3600
+
+/sites/styles.css
+  Cache-Control: public, max-age=3600
+
+/sites/script.js
+  Cache-Control: public, max-age=3600
+
+/proposta/styles.css
+  Cache-Control: public, max-age=3600
+
+/proposta/script.js
+  Cache-Control: public, max-age=3600

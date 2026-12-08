@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-3527201393273008">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Proposta comercial — Douglas Web</title>
+  <meta name="description" content="Proposta comercial de criação de site — Douglas Web." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= BARRA DE EDIÇÃO (não aparece para o cliente) ================= -->
+<div class="toolbar no-print" id="toolbar" hidden>
+  <div class="toolbar-inner">
+    <div class="toolbar-field">
+      <label for="inCliente">Cliente</label>
+      <input type="text" id="inCliente" placeholder="Ex.: Clínica Vida Ativa" autocomplete="off" />
+    </div>
+    <div class="toolbar-field">
+      <label for="inPlano">Plano</label>
+      <select id="inPlano">
+        <option value="essencial">Essencial — R$ 400</option>
+        <option value="profissional" selected>Profissional — R$ 600</option>
+      </select>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-primary" id="btnLink">Copiar link do cliente</button>
+      <button type="button" class="btn btn-ghost" id="btnPdf">Salvar em PDF</button>
+    </div>
+  </div>
+  <p class="toolbar-hint" id="hint">
+    Preencha o nome, escolha o plano e copie o link. O valor vem do plano. A versão do cliente abre sem esta barra.
+  </p>
+</div>
+
+<!-- ================= DOCUMENTO ================= -->
+<main>
+<article class="doc" id="doc">
+  <header class="doc-head">
+    <div class="brand">
+      <span class="brand-mark">D</span>
+      <div>
+        <strong>Douglas Web</strong>
+        <small>Criação de sites · Joinville – SC</small>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <span class="doc-kicker">Proposta comercial</span>
+      <span id="docNumero">—</span>
+    </div>
+  </header>
+
+  <p class="aviso-exemplo" id="avisoExemplo" hidden>
+    <b>Documento de exemplo.</b> Nome e dados são fictícios — é assim que a sua
+    proposta chega, com o seu nome, seu escopo e seu valor.
+  </p>
+
+  <section class="hero-doc">
+    <p class="eyebrow">Site profissional para clínicas</p>
+    <h1 id="tituloCliente">Sua clínica</h1>
+    <p class="lead">
+      Uma proposta direta: o que será feito, em quanto tempo, quanto custa e o que
+      você precisa enviar. Sem letras miúdas.
+    </p>
+    <div class="hero-meta">
+      <div><span>Emitida em</span><b id="dataEmissao">—</b></div>
+      <div><span>Válida até</span><b id="dataValidade">—</b></div>
+      <div><span>Plano</span><b id="planoNome">—</b></div>
+      <div><span>Prazo de entrega</span><b id="prazoText">—</b></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que está incluído</h2>
+    <ul class="escopo" id="escopo"></ul>
+  </section>
+
+  <section>
+    <h2>Investimento</h2>
+    <table class="invest">
+      <tbody id="investBody"></tbody>
+    </table>
+    <p class="note">
+      Pagamento em duas parcelas: <b>50% para iniciar</b> e <b>50% na entrega</b>
+      <span id="parcelasText">(R$ 300 + R$ 300)</span>, via Pix. A mensalidade é
+      opcional e pode ser cancelada a qualquer momento, sem multa.
+    </p>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><b>Conversa e aprovação.</b> Alinhamos o conteúdo e você aprova esta proposta.</li>
+      <li><b>Conteúdo.</b> Você envia logo, fotos e textos. Eu oriento o que faltar.</li>
+      <li><b>Prévia.</b> O site fica pronto para você revisar dentro do prazo combinado.</li>
+      <li><b>Publicação.</b> Coloco no ar no seu domínio e explico como usar.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>O que preciso de você</h2>
+    <ul class="check">
+      <li>Logo (ou autorização para criar uma versão simples)</li>
+      <li>Fotos da clínica e da equipe (ou indicação de banco de imagens)</li>
+      <li>Serviços, convênios, horários e endereço</li>
+      <li>Um contato para aprovações ao longo do projeto</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Condições</h2>
+    <ul class="check">
+      <li><b>Revisões:</b> <span id="revisoesText">2 rodadas de ajustes incluídas</span>. Ajustes além disso recebem orçamento antes.</li>
+      <li><b>O site é seu:</b> após o pagamento final, o domínio e o site ficam no seu nome.</li>
+      <li><b>Suporte:</b> 30 dias para correção de erros após a publicação.</li>
+      <li><b>Não inclui:</b> anúncios pagos, fotografia profissional, produção contínua de conteúdo e sistemas de agendamento (orçados à parte).</li>
+      <li><b>Prazo:</b> conta a partir do recebimento do conteúdo completo.</li>
+    </ul>
+  </section>
+
+  <section class="aceite">
+    <h2>Aceite</h2>
+    <p>
+      Ao aprovar esta proposta, o projeto é agendado e a primeira parcela inicia o
+      trabalho. Qualquer dúvida, é só chamar no WhatsApp.
+    </p>
+    <a class="btn-aprovar no-print" id="btnAprovar" href="https://wa.me/5547999552295" target="_blank" rel="noopener">Aprovar proposta no WhatsApp</a>
+    <p class="aceite-obs no-print">Ao clicar, o WhatsApp abre com a mensagem de aprovação já escrita.</p>
+    <div class="assinaturas">
+      <div class="ass">
+        <span class="line"></span>
+        <b>Douglas Web</b>
+        <small>Desenvolvedor · (47) 99955-2295</small>
+      </div>
+      <div class="ass">
+        <span class="line"></span>
+        <b id="assCliente">Cliente</b>
+        <small>Nome e data</small>
+      </div>
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    <span>Douglas Web · douglaswebjlle@gmail.com · (47) 99955-2295 · Joinville – SC</span>
+    <span id="rodapeNumero">—</span>
+  </footer>
+</article>
+</main>
+
+<!-- PDF sempre disponível (some na impressão) -->
+<button type="button" class="print-fab no-print" id="btnPdfFab" title="Salvar em PDF">🖨️ Salvar em PDF</button>
+
+<script src="script.js"></script>
+</body>
+</html>

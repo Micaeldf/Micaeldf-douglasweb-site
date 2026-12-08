@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
 # Build do site unificado Douglas Web.
-# Monta a pasta dist/ com o site principal (arquivos estáticos da raiz)
+# Monta a pasta dist/ com o site principal (arquivos estaticos da raiz)
 # + o blog-ia compilado pelo Astro em dist/blog-ia/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DIST="$ROOT/dist"
 
-rm -rf "$ROOT/dist"
-mkdir -p "$ROOT/dist"
+rm -rf "$DIST"
+mkdir -p "$DIST"
 
-# --- Site principal (estático) ---
-# favicon.ico e assets/ são binários e podem não estar no repo
-# (o envio via GitHub só aceita texto) — copie-os só se existirem,
-# para o build não quebrar na Netlify por falta deles.
-cp "$ROOT/index.html" "$ROOT/styles.css" "$ROOT/script.js" \
-   "$ROOT/robots.txt" "$ROOT/sitemap.xml" "$ROOT/dist/"
-[ -f "$ROOT/favicon.ico" ] && cp "$ROOT/favicon.ico" "$ROOT/dist/"
-for dir in assets blog clinicas kit projetos sites; do
-  [ -d "$ROOT/$dir" ] && cp -r "$ROOT/$dir" "$ROOT/dist/"
+# --- Site principal (estatico) ---
+for f in index.html styles.css script.js robots.txt sitemap.xml ads.txt _headers favicon.ico; do
+  if [ -f "$ROOT/$f" ]; then
+    cp "$ROOT/$f" "$DIST/"
+  fi
+done
+
+for d in assets blog clinicas kit projetos proposta sites; do
+  if [ -d "$ROOT/$d" ]; then
+    cp -r "$ROOT/$d" "$DIST/"
+  fi
 done
 
 # --- Blog IA (Astro) ---
@@ -26,6 +29,7 @@ if [ ! -d node_modules ]; then
   npm ci
 fi
 npm run build
-cp -r "$ROOT/blog-ia/dist-root/blog-ia" "$ROOT/dist/blog-ia"
+mkdir -p "$DIST/blog-ia"
+cp -r "$ROOT/blog-ia/dist-root/blog-ia/." "$DIST/blog-ia/"
 
-echo "Build concluído: $ROOT/dist"
+echo "Build concluido: $DIST"
