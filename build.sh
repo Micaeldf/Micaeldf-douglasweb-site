@@ -10,10 +10,15 @@ rm -rf "$ROOT/dist"
 mkdir -p "$ROOT/dist"
 
 # --- Site principal (estático) ---
+# favicon.ico e assets/ são binários e podem não estar no repo
+# (o envio via GitHub só aceita texto) — copie-os só se existirem,
+# para o build não quebrar na Netlify por falta deles.
 cp "$ROOT/index.html" "$ROOT/styles.css" "$ROOT/script.js" \
-   "$ROOT/favicon.ico" "$ROOT/robots.txt" "$ROOT/sitemap.xml" "$ROOT/dist/"
-cp -r "$ROOT/assets" "$ROOT/blog" "$ROOT/clinicas" "$ROOT/kit" \
-      "$ROOT/projetos" "$ROOT/sites" "$ROOT/dist/"
+   "$ROOT/robots.txt" "$ROOT/sitemap.xml" "$ROOT/dist/"
+[ -f "$ROOT/favicon.ico" ] && cp "$ROOT/favicon.ico" "$ROOT/dist/"
+for dir in assets blog clinicas kit projetos sites; do
+  [ -d "$ROOT/$dir" ] && cp -r "$ROOT/$dir" "$ROOT/dist/"
+done
 
 # --- Blog IA (Astro) ---
 cd "$ROOT/blog-ia"
