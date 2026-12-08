@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getSortedPosts, slugify } from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const categories = [...new Set(posts.map((p) => p.data.categoria))];
+  return categories.map((categoria) => ({
+    params: { categoria: slugify(categoria) },
+    props: { categoria, posts: posts.filter((p) => p.data.categoria === categoria) }
+  }));
+}
+
+const { categoria, posts } = Astro.props;
+---
+
+<BaseLayout title={`${categoria} | Blog IA`} description={`Artigos da categoria ${categoria} no Blog IA. Guias práticos, ferramentas e tendências de inteligência artificial.`}>
+  <section class="section">
+    <div class="container-page">
+      <p class="pill">Categoria</p>
+      <h1 class="mt-3 font-display text-4xl font-bold">{categoria}</h1>
+      <p class="mt-3 text-slate-600 dark:text-slate-400">{posts.length} artigo(s) sobre {categoria.toLowerCase()}.</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

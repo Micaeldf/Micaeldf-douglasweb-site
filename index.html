@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-3527201393273008">
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=70e1bc62-4878-4b27-bf0c-c831317f762c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Douglas Web — Criação de Sites</title>
+  <meta name="description" content="Douglas Web — criação de sites completa: do design ao código. Sites modernos, rápidos e sob medida para o seu negócio." />
+  <meta name="author" content="Douglas Web" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05080f" />
+
+  <link rel="canonical" href="https://douglaswebjlle.netlify.app/" />
+
+  <!-- Compartilhamento (WhatsApp, Instagram, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Douglas Web" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://douglaswebjlle.netlify.app/" />
+  <meta property="og:title" content="Douglas Web — Criação de Sites" />
+  <meta property="og:description" content="Sites modernos, rápidos e sob medida. Do design ao código, com atenção a cada detalhe." />
+  <meta property="og:image" content="https://douglaswebjlle.netlify.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Douglas Web — criação de sites" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Douglas Web — Criação de Sites" />
+  <meta name="twitter:description" content="Sites modernos, rápidos e sob medida. Do design ao código, com atenção a cada detalhe." />
+  <meta name="twitter:image" content="https://douglaswebjlle.netlify.app/assets/og-image.jpg" />
+
+  <!-- Favicon inline -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050810'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='%234890f0' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Douglas<span class="accent">Web</span></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#about"    data-i18n="nav.about">Sobre</a>
+        <a href="#services" data-i18n="nav.services">Serviços</a>
+        <a href="#projects" data-i18n="nav.projects">Projetos</a>
+        <div class="nav-item">
+          <a aria-controls='navSub' class='nav-empresa' href='/sites/'>
+            <span data-i18n="nav.sites">Site para sua empresa</span>
+            <span class="nav-arrow" aria-hidden="true">→</span>
+          </a>
+          <ul class="nav-sub" id="navSub">
+            <li><a data-i18n='seg.clinicas' href='/sites/#clinicas'>Clínicas e saúde</a></li>
+            <li><a data-i18n='seg.estetica' href='/sites/#estetica'>Estética e beleza</a></li>
+            <li><a data-i18n='seg.alimentacao' href='/sites/#alimentacao'>Alimentação</a></li>
+            <li><a data-i18n='seg.lojas' href='/sites/#lojas'>Lojas e comércio</a></li>
+            <li><a data-i18n='seg.servicos' href='/sites/#servicos'>Serviços</a></li>
+            <li><a data-i18n='seg.profissionais' href='/sites/#profissionais'>Profissionais liberais</a></li>
+            <li><a class='nav-sub-all' data-i18n='nav.sitesAll' href='/sites/'>Ver todos os segmentos →</a></li>
+          </ul>
+        </div>
+        <a href="#contact"  data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Trocar idioma (PT / EN)">
+          <span class="lang-opt is-active" data-lang="pt">PT</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+        <a class='btn btn-primary btn-sm' data-i18n='nav.cta' href='/sites/'>Quero um site</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="badge reveal" data-i18n="hero.badge">Disponível para novos projetos</span>
+          <h1 class="hero-title reveal" data-i18n="hero.title">
+            Olá, eu sou <span class="accent">Douglas</span> —<br />
+            crio <span class="gradient">sites profissionais</span>.
+          </h1>
+          <p class="hero-subtitle reveal" data-i18n="hero.subtitle">
+            Desenvolvedor web focado em criar sites rápidos, modernos e sob medida.
+            Transformo ideias em interfaces que funcionam e impressionam.
+          </p>
+          <div class="hero-actions reveal">
+            <a class='btn btn-primary' data-i18n='hero.ctaPrimary' href='/sites/'>Quero um site</a>
+            <a href="#projects" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Ver projetos</a>
+          </div>
+
+          <ul class="hero-stats reveal">
+            <li><strong>Design</strong><span data-i18n="hero.stat1">Moderno e responsivo</span></li>
+            <li><strong>Código</strong><span data-i18n="hero.stat2">Limpo e otimizado</span></li>
+            <li><strong>Resultado</strong><span data-i18n="hero.stat3">Foco em conversão</span></li>
+          </ul>
+        </div>
+
+        <!-- Visual do canto inferior direito -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-card">
+            <div class="orb"></div>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="grid-overlay"></div>
+            <div class="chip chip-1">&lt;/&gt;</div>
+            <div class="chip chip-2">UI</div>
+            <div class="chip chip-3">UX</div>
+          </div>
+          <div class="visual-glow"></div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Role para explorar">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-text" data-i18n="hero.scroll">Role para explorar</span>
+      </a>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="about.tag">Sobre mim</span>
+          <h2 class="section-title" data-i18n="about.title">Quem está por trás do código</h2>
+        </div>
+        <div class="about-body reveal">
+          <p data-i18n="about.text1">
+            Sou desenvolvedor web apaixonado por resolver problemas com tecnologia.
+            Trabalho da concepção ao deploy, cuidando do design, da performance e da
+            experiência do usuário em cada detalhe.
+          </p>
+          <p data-i18n="about.text2">
+            Gosto de projetos desafiadores, código limpo e soluções que realmente
+            geram resultado para quem contrata. Se você tem uma ideia, vamos tirá-la do papel.
+          </p>
+          <ul class="about-list">
+            <li data-i18n="about.item1">Sites institucionais e landing pages</li>
+            <li data-i18n="about.item2">Lojas virtuais e sistemas web</li>
+            <li data-i18n="about.item3">Otimização de performance e SEO</li>
+            <li data-i18n="about.item4">Manutenção e suporte contínuo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-tag" data-i18n="services.tag">Serviços</span>
+          <h2 class="section-title" data-i18n="services.title">O que eu faço</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">Soluções completas para levar sua presença digital ao próximo nível.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon">◈</div>
+            <h3 data-i18n="service1.title">Criação de Sites</h3>
+            <p data-i18n="service1.text">Sites responsivos, rápidos e com design moderno, prontos para converter visitantes em clientes.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">▣</div>
+            <h3 data-i18n="service2.title">Landing Pages</h3>
+            <p data-i18n="service2.text">Páginas focadas em resultado, otimizadas para campanhas, anúncios e captação de leads.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">◆</div>
+            <h3 data-i18n="service3.title">Lojas Virtuais</h3>
+            <p data-i18n="service3.text">Lojas virtuais com catálogo, carrinho e pedidos organizados, simples de administrar.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">◉</div>
+            <h3 data-i18n="service4.title">Sistemas Web</h3>
+            <p data-i18n="service4.text">Aplicações sob medida para automatizar processos e organizar o seu negócio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="projects.tag">Projetos</span>
+          <h2 class="section-title" data-i18n="projects.title">Trabalhos recentes</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">Clique em um projeto para abrir o site ao vivo.</p>
+        </div>
+
+        <div class="projects">
+          <a class='project reveal' href='/projetos/clinica-vida-ativa/' rel='noopener' target='_blank'>
+            <div class="project-thumb" style="background-image:url('assets/thumbs/clinica.jpg')" role="img" aria-label="Clínica Vida Ativa — site institucional">
+              <span class="project-tag" data-i18n="project1.tag">Site institucional</span>
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="project1.title">Clínica Vida Ativa</h3>
+              <p data-i18n="project1.text">Site completo para clínica odontológica, com agendamento pelo WhatsApp, serviços e mapa.</p>
+              <span class="project-link" data-i18n="project1.link">Ver projeto →</span>
+            </div>
+          </a>
+
+          <a class='project reveal' href='/projetos/loja-virtual/' rel='noopener' target='_blank'>
+            <div class="project-thumb" style="background-image:url('assets/thumbs/loja.jpg')" role="img" aria-label="Nova Store — loja virtual">
+              <span class="project-tag" data-i18n="project2.tag">Loja virtual</span>
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="project2.title">Nova Store</h3>
+              <p data-i18n="project2.text">Loja virtual com catálogo, carrinho de compras e fluxo de pedido — protótipo navegável.</p>
+              <span class="project-link" data-i18n="project2.link">Ver projeto →</span>
+            </div>
+          </a>
+
+          <a class='project reveal' href='/projetos/landing-page/' rel='noopener' target='_blank'>
+            <div class="project-thumb" style="background-image:url('assets/thumbs/landing.jpg')" role="img" aria-label="Aurora — landing page">
+              <span class="project-tag" data-i18n="project3.tag">Landing page</span>
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="project3.title">Aurora</h3>
+              <p data-i18n="project3.text">Landing page de aplicativo com planos, FAQ e foco em conversão.</p>
+              <span class="project-link" data-i18n="project3.link">Ver projeto →</span>
+            </div>
+          </a>
+
+          <a class='project reveal' href='/projetos/sistema-web/' rel='noopener' target='_blank'>
+            <div class="project-thumb" style="background-image:url('assets/thumbs/sistema.jpg')" role="img" aria-label="GestorPro — sistema web">
+              <span class="project-tag" data-i18n="project4.tag">Sistema web</span>
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="project4.title">GestorPro</h3>
+              <p data-i18n="project4.text">Painel de gestão com dashboard, gráficos e tabelas — protótipo de sistema.</p>
+              <span class="project-link" data-i18n="project4.link">Ver projeto →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="contact.tag">Contato</span>
+          <h2 class="section-title" data-i18n="contact.title">Vamos trabalhar juntos</h2>
+          <p class="section-subtitle" data-i18n="contact.text">
+            Tem um projeto em mente? Me mande uma mensagem e eu respondo o quanto antes.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-ico">✉</span>
+              <div>
+                <small data-i18n="contact.emailLabel">E-mail</small>
+                <a href="mailto:douglaswebjlle@gmail.com">douglaswebjlle@gmail.com</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-ico">☎</span>
+              <div>
+                <small data-i18n="contact.phoneLabel">WhatsApp</small>
+                <a href="https://wa.me/5547999552295" target="_blank" rel="noopener">+55 47 99955-2295</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-ico">◈</span>
+              <div>
+                <small data-i18n="contact.instagramLabel">Instagram</small>
+                <a href="https://instagram.com/douglaswebjlle" target="_blank" rel="noopener">@douglaswebjlle</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-ico">◎</span>
+              <div>
+                <small data-i18n="contact.locationLabel">Localização</small>
+                <span data-i18n="contact.location">Joinville – SC, Brasil</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name" data-i18n="form.name">Nome</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="form.email">E-mail</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="field">
+            <label for="message" data-i18n="form.message">Mensagem</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="form.send">Enviar mensagem</button>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Douglas<span class="accent">Web</span></span>
+      </a>
+      <nav class="footer-nav">
+        <a href="#about" data-i18n="nav.about">Sobre</a>
+        <a href="#services" data-i18n="nav.services">Serviços</a>
+        <a data-i18n='nav.sites' href='/sites/'>Site para sua empresa</a>
+        <a href="#projects" data-i18n="nav.projects">Projetos</a>
+        <a data-i18n='nav.kit' href='/kit/'>Kit de sites</a>
+        <a data-i18n='nav.blog' href='/blog/'>Blog</a>
+        <a href="#contact" data-i18n="nav.contact">Contato</a>
+      </nav>
+      <div class="socials">
+        <a href="https://instagram.com/douglaswebjlle" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+        <a href="https://wa.me/5547999552295" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+        <a href="mailto:douglaswebjlle@gmail.com" aria-label="E-mail">E-mail</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Douglas. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+      <p data-i18n="footer.made">Feito com dedicação e café ☕</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function (user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function () {
+            document.location.href = "/blog-ia/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="70e1bc62-4878-4b27-bf0c-c831317f762c" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -1,0 +1,35 @@
+---
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <a href={`${base}/`} class="font-display text-lg font-bold">Blog <span class="text-brand-600 dark:text-brand-400">IA</span></a>
+      <p class="mt-3 max-w-md text-sm text-slate-600 dark:text-slate-400">Conteúdo prático sobre inteligência artificial, ferramentas, produtividade e tendências — com clareza, ética e foco em aplicação real.</p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">Navegação</h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li><a href={`${base}/blog`} class="hover:text-brand-600">Blog</a></li>
+        <li><a href={`${base}/sobre`} class="hover:text-brand-600">Sobre</a></li>
+        <li><a href={`${base}/contato`} class="hover:text-brand-600">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">Legal</h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li><a href={`${base}/privacidade`} class="hover:text-brand-600">Privacidade</a></li>
+        <li><a href={`${base}/termos`} class="hover:text-brand-600">Termos de uso</a></li>
+        <li><button type="button" data-cookie-settings class="hover:text-brand-600">Preferências de cookies</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-200 py-5 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    <div class="container-page flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Douglas Web. Todos os direitos reservados.</p>
+      <p>Feito com Astro + Tailwind.</p>
+    </div>
+  </div>
+</footer>

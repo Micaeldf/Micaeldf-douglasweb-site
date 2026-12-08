@@ -1,0 +1,146 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import PostCard from '@/components/PostCard.astro';
+import { formatDate, readingTime, getRelatedPosts, slugify } from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const allPosts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const related = getRelatedPosts(allPosts, post, 3);
+const base = import.meta.env.BASE_URL;
+const canonical = `https://douglaswebjlle.netlify.app${base}/blog/${post.slug}/`;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const wordCount = post.body.split(/\s+/).filter(Boolean).length;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'Douglas Web' },
+  mainEntityOfPage: canonical,
+  image: `https://douglaswebjlle.netlify.app${base}/images/og-default.svg`,
+  inLanguage: 'pt-BR',
+  keywords: post.data.tags.join(', ')
+};
+---
+
+<BaseLayout title={`${post.data.title} | Blog IA`} description={post.data.description} canonical={canonical} type="article" publishedTime={post.data.date.toISOString()}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
+
+  <article class="section">
+    <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-500 dark:text-slate-400">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href={`${base}/`} class="hover:text-brand-600">Início</a></li><li>/</li>
+            <li><a href={`${base}/blog`} class="hover:text-brand-600">Blog</a></li><li>/</li>
+            <li><a href={`${base}/categorias/${slugify(post.data.categoria)}/`} class="hover:text-brand-600">{post.data.categoria}</a></li>
+          </ol>
+        </nav>
+
+        <header class="mt-6 max-w-3xl">
+          <a href={`${base}/categorias/${slugify(post.data.categoria)}/`} class="pill">{post.data.categoria}</a>
+          <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight md:text-5xl">{post.data.title}</h1>
+          <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">{post.data.description}</p>
+          <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
+            <span>Por {post.data.author}</span>
+            <span>•</span>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span>•</span>
+            <span>{readingTime(post.body)}</span>
+            <span>•</span>
+            <span>{wordCount} palavras</span>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {post.data.tags.map((tag) => <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">#{tag}</span>)}
+          </div>
+        </header>
+
+        <AdSlot id={`post-top-${post.slug}`} formato="horizontal" />
+
+        {toc.length > 0 && (
+          <details class="card mt-6 p-5 lg:hidden" open>
+            <summary class="cursor-pointer font-semibold">Neste artigo</summary>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              {toc.map((h) => <li class={h.depth === 3 ? 'ml-4' : ''}><a href={`#${h.slug}`} class="hover:text-brand-600">{h.text}</a></li>)}
+            </ul>
+          </details>
+        )}
+
+        <div id="post-content" class="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:font-display prose-headings:scroll-mt-24 prose-a:text-brand-600 dark:prose-a:text-brand-400 prose-img:rounded-xl">
+          <Content />
+        </div>
+        <template id="mid-ad-template">
+          <AdSlot id={`post-mid-${post.slug}`} formato="horizontal" />
+        </template>
+
+        <AdSlot id={`post-bottom-${post.slug}`} formato="retangulo" />
+
+        <div class="card mt-8 p-6">
+          <h2 class="font-display text-xl font-semibold">Compartilhe</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Achou útil? Envie para alguém que está aprendendo IA.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a class="btn-ghost" href={`https://wa.me/?text=${encodeURIComponent(post.data.title + ' ' + canonical)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn-ghost" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <button class="btn-ghost" type="button" id="copy-link">Copiar link</button>
+          </div>
+        </div>
+
+        <div class="mt-8"><Newsletter compact /></div>
+
+        {related.length > 0 && (
+          <section class="mt-12">
+            <h2 class="font-display text-2xl font-bold">Artigos relacionados</h2>
+            <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {related.map((p) => <PostCard post={p} />)}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 space-y-6">
+          {toc.length > 0 && (
+            <nav class="card p-5" aria-label="Sumário">
+              <p class="font-semibold">Neste artigo</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                {toc.map((h) => <li class={h.depth === 3 ? 'ml-3' : ''}><a href={`#${h.slug}`} class="hover:text-brand-600">{h.text}</a></li>)}
+              </ul>
+            </nav>
+          )}
+          <AdSlot id={`post-sidebar-${post.slug}`} formato="vertical" class="my-0" />
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <script>
+    document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(window.location.href); btn.textContent = 'Link copiado!'; }
+      catch { btn.textContent = 'Copie da barra'; }
+      setTimeout(() => { btn.textContent = 'Copiar link'; }, 2000);
+    });
+
+    // Insere AdSlot após o 2º ou 3º parágrafo do conteúdo
+    const content = document.getElementById('post-content');
+    const tpl = document.getElementById('mid-ad-template');
+    if (content && tpl) {
+      const paragraphs = Array.from(content.querySelectorAll(':scope > p'));
+      const target = paragraphs[2] || paragraphs[1];
+      if (target) target.after(tpl.content.cloneNode(true));
+    }
+  </script>
+</BaseLayout>

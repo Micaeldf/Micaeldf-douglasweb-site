@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /demos/
+Disallow: /proposta/
+
+Sitemap: https://douglaswebjlle.netlify.app/sitemap.xml

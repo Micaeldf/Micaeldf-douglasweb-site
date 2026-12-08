@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contato | Blog IA" description="Entre em contato com o Blog IA da Douglas Web para sugestões, parcerias, correções ou dúvidas sobre inteligência artificial.">
+  <section class="section">
+    <div class="container-page grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="pill">Contato</p>
+        <h1 class="mt-4 font-display text-4xl font-bold">Vamos conversar</h1>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Tem sugestão de pauta, encontrou algum erro, quer propor parceria ou precisa falar com a equipe? Envie sua mensagem.</p>
+
+        <div class="mt-8 space-y-4 text-sm text-slate-600 dark:text-slate-400">
+          <div class="card p-5">
+            <p class="font-semibold text-slate-900 dark:text-white">E-mail</p>
+            <a href="mailto:douglaswebjlle@gmail.com" class="text-brand-600 dark:text-brand-400">douglaswebjlle@gmail.com</a>
+          </div>
+          <div class="card p-5">
+            <p class="font-semibold text-slate-900 dark:text-white">WhatsApp</p>
+            <a href="https://wa.me/5547999552295" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400">+55 47 99955-2295</a>
+          </div>
+          <div class="card p-5">
+            <p class="font-semibold text-slate-900 dark:text-white">Tempo de resposta</p>
+            <p>Normalmente em até 2 dias úteis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 md:p-8">
+        <form name="contato-blog-ia" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
+          <input type="hidden" name="form-name" value="contato-blog-ia" />
+          <p class="hidden"><label>Não preencha: <input name="bot-field" /></label></p>
+          <div>
+            <label for="nome" class="mb-1 block text-sm font-medium">Nome</label>
+            <input id="nome" name="nome" type="text" required class="input" />
+          </div>
+          <div>
+            <label for="email" class="mb-1 block text-sm font-medium">E-mail</label>
+            <input id="email" name="email" type="email" required class="input" />
+          </div>
+          <div>
+            <label for="assunto" class="mb-1 block text-sm font-medium">Assunto</label>
+            <input id="assunto" name="assunto" type="text" required class="input" />
+          </div>
+          <div>
+            <label for="mensagem" class="mb-1 block text-sm font-medium">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" required class="input"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full sm:w-auto">Enviar mensagem</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

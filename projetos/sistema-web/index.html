@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-3527201393273008">
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=70e1bc62-4878-4b27-bf0c-c831317f762c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestorPro — Painel de Gestão</title>
+  <meta name="description" content="GestorPro: sistema web para gestão de vendas, clientes e financeiro com painel completo. Protótipo demonstrativo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Crect x='26' y='26' width='20' height='48' rx='4' fill='white'/%3E%3Crect x='54' y='26' width='20' height='28' rx='4' fill='white' opacity='.7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a href="#" class="brand"><span class="brand-mark">◆</span> Gestor<span>Pro</span></a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="side-nav">
+        <span class="side-label">Principal</span>
+        <a href="#" class="side-link active"><span class="si">▤</span> Dashboard</a>
+        <a href="#" class="side-link"><span class="si">👥</span> Clientes</a>
+        <a href="#" class="side-link"><span class="si">🛒</span> Pedidos <span class="tag-num">12</span></a>
+        <a href="#" class="side-link"><span class="si">📦</span> Produtos</a>
+        <span class="side-label">Gestão</span>
+        <a href="#" class="side-link"><span class="si">💰</span> Financeiro</a>
+        <a href="#" class="side-link"><span class="si">📈</span> Relatórios</a>
+        <a href="#" class="side-link"><span class="si">⚙️</span> Configurações</a>
+      </nav>
+
+      <div class="side-user">
+        <span class="avatar">DW</span>
+        <div><strong>Douglas Web</strong><small>Administrador</small></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Conteúdo -->
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div class="page-title">
+          <h1>Dashboard</h1>
+          <p>Bem-vindo de volta 👋 Aqui está o resumo de hoje.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search"><span>⌕</span><input type="search" placeholder="Buscar..." aria-label="Buscar" /></label>
+          <button class="icon-round" aria-label="Notificações">🔔<span class="dot-badge"></span></button>
+          <span class="avatar avatar-top">DW</span>
+        </div>
+      </header>
+
+      <!-- KPIs -->
+      <section class="kpis">
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-ico k1">💵</span><span class="trend up">▲ 8,2%</span></div>
+          <small>Vendas hoje</small>
+          <strong>R$ 12.480</strong>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-ico k2">🛒</span><span class="trend up">▲ 3,1%</span></div>
+          <small>Pedidos</small>
+          <strong>156</strong>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-ico k3">👥</span><span class="trend up">▲ 5,7%</span></div>
+          <small>Clientes</small>
+          <strong>1.204</strong>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-ico k4">🎟️</span><span class="trend down">▼ 1,4%</span></div>
+          <small>Ticket médio</small>
+          <strong>R$ 80</strong>
+        </article>
+      </section>
+
+      <!-- Gráficos -->
+      <section class="panels">
+        <article class="panel panel-chart">
+          <div class="panel-head">
+            <div><h2>Vendas da semana</h2><p>Total: R$ 68.320</p></div>
+            <select class="select" aria-label="Período"><option>Últimos 7 dias</option><option>Últimos 30 dias</option></select>
+          </div>
+          <div class="bars" id="bars">
+            <div class="bar-col"><span class="bar" style="--h:45%"></span><label>Seg</label></div>
+            <div class="bar-col"><span class="bar" style="--h:62%"></span><label>Ter</label></div>
+            <div class="bar-col"><span class="bar" style="--h:38%"></span><label>Qua</label></div>
+            <div class="bar-col"><span class="bar" style="--h:80%"></span><label>Qui</label></div>
+            <div class="bar-col"><span class="bar" style="--h:56%"></span><label>Sex</label></div>
+            <div class="bar-col"><span class="bar" style="--h:95%"></span><label>Sáb</label></div>
+            <div class="bar-col"><span class="bar" style="--h:70%"></span><label>Dom</label></div>
+          </div>
+        </article>
+
+        <article class="panel panel-donut">
+          <div class="panel-head"><div><h2>Vendas por canal</h2><p>Distribuição do mês</p></div></div>
+          <div class="donut-wrap">
+            <div class="donut"><span class="donut-center"><strong>100%</strong><small>total</small></span></div>
+            <ul class="legend">
+              <li><span class="ldot" style="background:#2563eb"></span> Site <b>48%</b></li>
+              <li><span class="ldot" style="background:#22c55e"></span> Instagram <b>27%</b></li>
+              <li><span class="ldot" style="background:#f59e0b"></span> Loja física <b>15%</b></li>
+              <li><span class="ldot" style="background:#94a3b8"></span> Outros <b>10%</b></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tabela + atividades -->
+      <section class="panels panels-bottom">
+        <article class="panel">
+          <div class="panel-head">
+            <div><h2>Pedidos recentes</h2><p>Últimas transações</p></div>
+            <a href="#" class="link-more">Ver todos →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#1042</td><td>Mariana Costa</td><td>R$ 320,00</td><td><span class="status pago">Pago</span></td></tr>
+                <tr><td>#1041</td><td>Rafael Almeida</td><td>R$ 189,90</td><td><span class="status pendente">Pendente</span></td></tr>
+                <tr><td>#1040</td><td>Juliana Ferreira</td><td>R$ 459,00</td><td><span class="status pago">Pago</span></td></tr>
+                <tr><td>#1039</td><td>Carlos Mendes</td><td>R$ 89,90</td><td><span class="status cancelado">Cancelado</span></td></tr>
+                <tr><td>#1038</td><td>Ana Beatriz</td><td>R$ 210,00</td><td><span class="status pago">Pago</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><div><h2>Atividades</h2><p>O que rolou por aqui</p></div></div>
+          <ul class="activity">
+            <li><span class="a-ico green">✓</span><div><strong>Novo pedido #1042</strong><small>Mariana Costa · há 5 min</small></div></li>
+            <li><span class="a-ico blue">👤</span><div><strong>Novo cliente cadastrado</strong><small>Ana Beatriz · há 22 min</small></div></li>
+            <li><span class="a-ico amber">⚠</span><div><strong>Estoque baixo</strong><small>Fone Bluetooth Pro · há 1 h</small></div></li>
+            <li><span class="a-ico violet">💰</span><div><strong>Pagamento recebido</strong><small>R$ 459,00 · há 2 h</small></div></li>
+            <li><span class="a-ico gray">✕</span><div><strong>Pedido cancelado</strong><small>#1039 · há 3 h</small></div></li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="app-footer">
+        <span>© <span id="year"></span> GestorPro — Painel demonstrativo.</span>
+        <span>Site criado por Douglas Web</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="70e1bc62-4878-4b27-bf0c-c831317f762c" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = '/blog-ia/images/og-default.svg',
+  canonical = Astro.url.href,
+  type = 'website',
+  publishedTime,
+  noindex = false
+} = Astro.props;
+
+const site = 'https://douglaswebjlle.netlify.app';
+const fullImage = image.startsWith('http') ? image : new URL(image, site).href;
+---
+
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="author" content="Douglas Web" />
+    <meta name="theme-color" content="#0b1120" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Blog IA - Douglas Web" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={fullImage} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullImage} />
+
+    <slot name="head" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('blog-ia-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">Pular para conteúdo</a>
+    <Header />
+    <main id="conteudo"><slot /></main>
+    <Footer />
+
+    <div id="cookie-banner" class="fixed bottom-4 left-1/2 z-[70] hidden w-[min(680px,calc(100%-2rem))] -translate-x-1/2 card p-5" role="dialog" aria-live="polite" aria-label="Consentimento de cookies">
+      <p class="font-semibold">Cookies e privacidade</p>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Usamos cookies essenciais para lembrar suas preferências. Cookies de publicidade só serão carregados com seu aceite.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="cookie-accept" class="btn-primary" type="button">Aceitar</button>
+        <button id="cookie-reject" class="btn-ghost" type="button">Recusar</button>
+        <a href={`${import.meta.env.BASE_URL}/privacidade`} class="btn-ghost">Política</a>
+      </div>
+    </div>
+
+    <script>
+      const banner = document.getElementById('cookie-banner');
+      const consent = localStorage.getItem('blog-ia-cookie-consent');
+      if (!consent) banner?.classList.remove('hidden');
+      document.getElementById('cookie-accept')?.addEventListener('click', () => { localStorage.setItem('blog-ia-cookie-consent', 'accepted'); banner?.classList.add('hidden'); });
+      document.getElementById('cookie-reject')?.addEventListener('click', () => { localStorage.setItem('blog-ia-cookie-consent', 'rejected'); banner?.classList.add('hidden'); });
+      document.querySelectorAll('[data-cookie-settings]').forEach((btn) => btn.addEventListener('click', () => banner?.classList.remove('hidden')));
+    </script>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", function (user) {
+          if (!user) {
+            window.netlifyIdentity.on("login", function () {
+              document.location.href = "/blog-ia/admin/";
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

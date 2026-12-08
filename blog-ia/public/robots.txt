@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://douglaswebjlle.netlify.app/blog-ia/sitemap-index.xml

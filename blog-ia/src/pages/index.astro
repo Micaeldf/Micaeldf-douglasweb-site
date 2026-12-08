@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import { getSortedPosts, slugify } from '@/utils/posts';
+
+const posts = await getSortedPosts();
+const [featured, ...rest] = posts;
+const latest = rest.slice(0, 5);
+const categories = [...new Set(posts.map((p) => p.data.categoria))];
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Blog IA - Douglas Web | Inteligência artificial com clareza" description="Guias, ferramentas e tendências de inteligência artificial para trabalhar melhor, aprender mais rápido e tomar decisões com responsabilidade.">
+  <section class="section border-b border-slate-200 dark:border-slate-800">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="pill">Tecnologia & IA na prática</p>
+        <h1 class="mt-5 font-display text-4xl font-extrabold leading-tight md:text-5xl">Entenda IA. Use com <span class="bg-gradient-to-r from-brand-600 to-violet-500 bg-clip-text text-transparent">critério</span>. Gere resultado.</h1>
+        <p class="mt-5 max-w-xl text-lg text-slate-600 dark:text-slate-400">Um blog da Douglas Web sobre inteligência artificial para pessoas e negócios: do básico ao avançado, sem hype vazio.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={`${base}/blog`} class="btn-primary">Explorar artigos</a>
+          <a href={`${base}/sobre`} class="btn-ghost">Conhecer o blog</a>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-400">
+          <div><strong class="block font-display text-2xl text-slate-900 dark:text-white">{posts.length}</strong>artigos publicados</div>
+          <div><strong class="block font-display text-2xl text-slate-900 dark:text-white">{categories.length}</strong>categorias</div>
+          <div><strong class="block font-display text-2xl text-slate-900 dark:text-white">100%</strong>foco prático</div>
+        </div>
+      </div>
+      <div class="card p-6 md:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">Destaque</p>
+        <h2 class="mt-3 font-display text-2xl font-bold md:text-3xl"><a href={`${base}/blog/${featured.slug}/`} class="hover:text-brand-600 dark:hover:text-brand-400">{featured.data.title}</a></h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400">{featured.data.description}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {featured.data.tags.map((tag) => <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">{tag}</span>)}
+        </div>
+        <a href={`${base}/blog/${featured.slug}/`} class="btn-primary mt-6">Ler destaque</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="pill">Últimos artigos</p>
+          <h2 class="mt-3 font-display text-3xl font-bold">O que há de novo</h2>
+        </div>
+        <a href={`${base}/blog`} class="btn-ghost hidden sm:inline-flex">Ver todos</a>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {latest.map((post) => <PostCard post={post} />)}
+      </div>
+      <AdSlot id="home-after-latest" formato="horizontal" />
+    </div>
+  </section>
+
+  <section class="section bg-slate-100/70 dark:bg-slate-900/30">
+    <div class="container-page">
+      <p class="pill">Categorias</p>
+      <h2 class="mt-3 font-display text-3xl font-bold">Explore por tema</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {categories.map((cat) => (
+          <a href={`${base}/categorias/${slugify(cat)}/`} class="card p-5 hover:border-brand-300 dark:hover:border-brand-700">
+            <h3 class="font-display text-lg font-semibold">{cat}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{posts.filter((p) => p.data.categoria === cat).length} artigo(s)</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page max-w-4xl">
+      <Newsletter />
+    </div>
+  </section>
+</BaseLayout>

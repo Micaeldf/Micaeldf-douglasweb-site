@@ -1,0 +1,51 @@
+---
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { href: `${base}/`, label: 'Início' },
+  { href: `${base}/blog`, label: 'Blog' },
+  { href: `${base}/categorias/ferramentas-de-ia`, label: 'Categorias' },
+  { href: `${base}/sobre`, label: 'Sobre' },
+  { href: `${base}/contato`, label: 'Contato' }
+];
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+  <div class="container-page flex h-[72px] items-center justify-between gap-4">
+    <a href={`${base}/`} class="flex items-center gap-2 font-display text-lg font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-500 text-sm text-white">IA</span>
+      <span>Blog <span class="text-brand-600 dark:text-brand-400">IA</span></span>
+    </a>
+
+    <nav id="site-nav" class="hidden absolute left-0 right-0 top-[72px] flex-col gap-1 border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:p-0">
+      {nav.map((item) => (
+        <a href={item.href} class:list={['rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400', path === item.href && 'text-brand-600 dark:text-brand-400']} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-300 text-slate-600 hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:text-slate-300" aria-label="Alternar tema" type="button">
+        <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="block h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-300 text-slate-600 dark:border-slate-700 dark:text-slate-300 md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav" type="button">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const theme = document.getElementById('theme-toggle');
+  theme?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    localStorage.setItem('blog-ia-theme', dark ? 'dark' : 'light');
+  });
+  const menu = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  menu?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('hidden') === false;
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>

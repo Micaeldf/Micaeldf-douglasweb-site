@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-3527201393273008">
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=70e1bc62-4878-4b27-bf0c-c831317f762c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Store — Tecnologia e Acessórios</title>
+  <meta name="description" content="Loja virtual de tecnologia e acessórios: fones, smartwatches, periféricos e mais. Frete grátis e parcelamento em até 12x. Protótipo demonstrativo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff5a1f'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de aviso -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🚚 Frete grátis acima de R$ 199</span>
+      <span>💳 Parcele em até 12x sem juros</span>
+      <span>↩️ Troca grátis em 30 dias</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">N</span>
+        <span class="logo-text">Nova<b>Store</b></span>
+      </a>
+
+      <form class="search" role="search" onsubmit="return false">
+        <input type="search" placeholder="Buscar produtos..." aria-label="Buscar" />
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+
+      <div class="header-actions">
+        <a href="#" class="icon-btn" aria-label="Favoritos">♡</a>
+        <a href="#" class="icon-btn" aria-label="Conta">☺</a>
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrinho">
+          🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="pill">Ofertas da semana</span>
+        <h1>Tecnologia que<br /><span class="grad">combina com você</span></h1>
+        <p>Fones, smartwatches e periféricos com até <strong>40% de desconto</strong>. Frete grátis e entrega rápida para todo o Brasil.</p>
+        <div class="hero-actions">
+          <a href="#produtos" class="btn btn-primary">Ver ofertas</a>
+          <a href="#categorias" class="btn btn-ghost">Categorias</a>
+        </div>
+        <div class="hero-proof">
+          <span>⭐ 4,9/5 · +12 mil avaliações</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <div class="hero-emoji">🎧</div>
+        <div class="float-tag tag-1">-40%</div>
+        <div class="float-tag tag-2">Frete grátis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorias -->
+  <section class="cats" id="categorias">
+    <div class="container">
+      <div class="cats-row">
+        <a href="#produtos" class="cat"><span>🎧</span>Áudio</a>
+        <a href="#produtos" class="cat"><span>⌚</span>Wearables</a>
+        <a href="#produtos" class="cat"><span>⌨️</span>Periféricos</a>
+        <a href="#produtos" class="cat"><span>📷</span>Câmeras</a>
+        <a href="#produtos" class="cat"><span>🔌</span>Carregadores</a>
+        <a href="#produtos" class="cat"><span>💻</span>Acessórios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="products" id="produtos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Mais vendidos</h2>
+        <p>Os queridinhos dos nossos clientes</p>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <!-- produtos injetados via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="benefits">
+    <div class="container benefits-grid">
+      <div class="benefit"><span class="b-ico">🚚</span><h3>Frete grátis</h3><p>Em compras acima de R$ 199 para todo o Brasil.</p></div>
+      <div class="benefit"><span class="b-ico">💳</span><h3>Parcele em 12x</h3><p>Sem juros no cartão e 5% de desconto no Pix.</p></div>
+      <div class="benefit"><span class="b-ico">🛡️</span><h3>Garantia de 1 ano</h3><p>Todos os produtos com garantia e nota fiscal.</p></div>
+      <div class="benefit"><span class="b-ico">↩️</span><h3>Troca fácil</h3><p>Não gostou? Troca grátis em até 30 dias.</p></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="news">
+    <div class="container news-inner">
+      <div>
+        <h2>Ganhe 10% na primeira compra</h2>
+        <p>Cadastre seu e-mail e receba ofertas exclusivas.</p>
+      </div>
+      <form class="news-form" onsubmit="return false">
+        <input type="email" placeholder="Seu melhor e-mail" aria-label="E-mail" required />
+        <button class="btn btn-dark" type="submit">Quero o cupom</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="logo logo-light"><span class="logo-mark">N</span><span class="logo-text">Nova<b>Store</b></span></a>
+        <p class="footer-desc">Tecnologia e acessórios com o melhor preço do Brasil.</p>
+      </div>
+      <div><h4>Loja</h4><ul><li><a href="#produtos">Produtos</a></li><li><a href="#categorias">Categorias</a></li><li><a href="#">Ofertas</a></li><li><a href="#">Novidades</a></li></ul></div>
+      <div><h4>Ajuda</h4><ul><li><a href="#">Frete e entrega</a></li><li><a href="#">Trocas</a></li><li><a href="#">Formas de pagamento</a></li><li><a href="#">Contato</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Nova Store — Loja demonstrativa.</span>
+      <span>Site criado por Douglas Web</span>
+    </div>
+  </footer>
+
+  <!-- Carrinho lateral -->
+  <div class="drawer-overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrinho">
+    <div class="drawer-head">
+      <h3>Seu carrinho</h3>
+      <button type="button" id="closeCart" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p class="drawer-empty">Seu carrinho está vazio.</p>
+    </div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="btn btn-primary btn-block" id="checkout" type="button">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="70e1bc62-4878-4b27-bf0c-c831317f762c" data-app-host="app.netlify.com" data-account-tier="free"></script>

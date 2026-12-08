@@ -1,0 +1,9 @@
+node_modules/
+dist/
+blog-ia/node_modules/
+blog-ia/dist/
+blog-ia/dist-root/
+blog-ia/.astro/
+.env
+.env.*
+.DS_Store

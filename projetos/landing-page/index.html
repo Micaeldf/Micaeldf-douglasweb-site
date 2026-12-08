@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-3527201393273008">
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=70e1bc62-4878-4b27-bf0c-c831317f762c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora — Controle financeiro simples</title>
+  <meta name="description" content="O Aurora organiza suas finanças em um só lugar: controle de gastos, metas e relatórios automáticos. Comece grátis. Protótipo demonstrativo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Ccircle cx='50' cy='50' r='20' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo"><span class="logo-dot"></span> Aurora</a>
+      <nav class="nav" id="nav">
+        <a href="#recursos">Recursos</a>
+        <a href="#como">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="link-login">Entrar</a>
+        <a href="#planos" class="btn btn-primary btn-sm">Começar grátis</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="pill"><span class="dot"></span> Novo: relatórios automáticos com IA</span>
+          <h1>Suas finanças <span class="grad">finalmente organizadas</span></h1>
+          <p>O Aurora reúne suas contas, gastos e metas em um painel simples. Entenda para onde vai seu dinheiro e economize sem esforço.</p>
+          <div class="hero-actions">
+            <a href="#planos" class="btn btn-primary">Começar grátis</a>
+            <a href="#como" class="btn btn-ghost">▶ Ver como funciona</a>
+          </div>
+          <div class="hero-social">
+            <div class="avatars"><span>MR</span><span>JS</span><span>AL</span><span>+</span></div>
+            <div><strong>Espaço para prova social</strong><br /><small>avaliações reais dos seus clientes entram aqui</small></div>
+          </div>
+        </div>
+
+        <div class="hero-app" aria-hidden="true">
+          <div class="app-window">
+            <div class="app-bar"><span></span><span></span><span></span></div>
+            <div class="app-balance">
+              <small>Saldo do mês</small>
+              <strong>R$ 4.820,00</strong>
+              <span class="up">▲ 12% vs. mês passado</span>
+            </div>
+            <div class="app-chart">
+              <div style="--h:40%"></div><div style="--h:65%"></div><div style="--h:45%"></div>
+              <div style="--h:80%"></div><div style="--h:55%"></div><div style="--h:95%"></div><div style="--h:70%"></div>
+            </div>
+            <div class="app-row"><span class="ico">🍔</span> Alimentação <b>- R$ 620</b></div>
+            <div class="app-row"><span class="ico">🚗</span> Transporte <b>- R$ 280</b></div>
+          </div>
+          <div class="float-card fc-1">🎯 Meta atingida!</div>
+          <div class="float-card fc-2">💰 Economia: R$ 780</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="head center reveal">
+          <span class="eyebrow">Recursos</span>
+          <h2>Tudo que você precisa em um só lugar</h2>
+          <p>Sem planilhas complicadas. O Aurora faz o trabalho pesado por você.</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal"><div class="f-ico">📊</div><h3>Relatórios automáticos</h3><p>Veja seus gastos por categoria sem digitar nada. Atualização em tempo real.</p></article>
+          <article class="feature reveal"><div class="f-ico">🎯</div><h3>Metas inteligentes</h3><p>Defina objetivos e acompanhe o quanto falta. O Aurora sugere quanto guardar.</p></article>
+          <article class="feature reveal"><div class="f-ico">🔔</div><h3>Alertas de gastos</h3><p>Receba avisos antes de estourar o orçamento de cada categoria.</p></article>
+          <article class="feature reveal"><div class="f-ico">🔗</div><h3>Conexão com bancos</h3><p>Integre suas contas e cartões em segundos, com segurança de ponta.</p></article>
+          <article class="feature reveal"><div class="f-ico">👨‍👩‍👧</div><h3>Contas compartilhadas</h3><p>Organize o orçamento da família ou do casal em um espaço único.</p></article>
+          <article class="feature reveal"><div class="f-ico">📱</div><h3>App e web</h3><p>Use onde quiser. Seus dados sincronizados em todos os dispositivos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="section section-alt" id="como">
+      <div class="container">
+        <div class="head center reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Comece em 3 passos simples</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step-num">1</span><h3>Crie sua conta</h3><p>Cadastro grátis em menos de 1 minuto, sem cartão de crédito.</p></div>
+          <div class="step reveal"><span class="step-num">2</span><h3>Conecte suas contas</h3><p>Vincule bancos e cartões com segurança. Tudo entra automaticamente.</p></div>
+          <div class="step reveal"><span class="step-num">3</span><h3>Acompanhe e economize</h3><p>Veja seus relatórios e siga as sugestões para guardar mais.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="head center reveal">
+          <span class="eyebrow">Planos</span>
+          <h2>Um preço que cabe no bolso</h2>
+          <p>Cancele quando quiser. Sem letras miúdas.</p>
+        </div>
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Grátis</h3>
+            <div class="plan-price"><span>R$</span>0<small>/mês</small></div>
+            <p class="plan-desc">Para quem está começando a se organizar.</p>
+            <ul class="plan-list"><li>1 conta conectada</li><li>Relatórios básicos</li><li>3 metas</li><li>Suporte por e-mail</li></ul>
+            <a href="#" class="btn btn-ghost btn-block">Começar grátis</a>
+          </article>
+
+          <article class="plan plan-featured reveal">
+            <span class="plan-tag">Mais popular</span>
+            <h3>Pro</h3>
+            <div class="plan-price"><span>R$</span>19<small>/mês</small></div>
+            <p class="plan-desc">Para quem quer controle total das finanças.</p>
+            <ul class="plan-list"><li>Contas ilimitadas</li><li>Relatórios com IA</li><li>Metas ilimitadas</li><li>Alertas personalizados</li><li>Suporte prioritário</li></ul>
+            <a href="#" class="btn btn-primary btn-block">Assinar o Pro</a>
+          </article>
+
+          <article class="plan reveal">
+            <h3>Família</h3>
+            <div class="plan-price"><span>R$</span>29<small>/mês</small></div>
+            <p class="plan-desc">Até 5 pessoas no mesmo orçamento.</p>
+            <ul class="plan-list"><li>Tudo do Pro</li><li>Até 5 usuários</li><li>Contas compartilhadas</li><li>Relatório do grupo</li></ul>
+            <a href="#" class="btn btn-ghost btn-block">Assinar Família</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="head center reveal">
+          <span class="eyebrow">Exemplo de seção</span>
+          <h2>Depoimentos de clientes</h2>
+          <p>É assim que as avaliações reais aparecem na sua página.</p>
+        </div>
+        <div class="quotes">
+          <figure class="quote reveal"><blockquote>“Em 2 meses eu economizei mais do que no ano inteiro. O Aurora mostra exatamente onde eu estava perdendo dinheiro.”</blockquote><figcaption><span class="q-av">MR</span> Marina Rocha · Designer</figcaption></figure>
+          <figure class="quote reveal"><blockquote>“Finalmente parei de usar planilha. Simples, bonito e funciona no celular e no computador.”</blockquote><figcaption><span class="q-av">JP</span> João Pedro · Empreendedor</figcaption></figure>
+          <figure class="quote reveal"><blockquote>“A parte de metas mudou minha vida. Consegui juntar a entrada do meu apartamento.”</blockquote><figcaption><span class="q-av">CS</span> Carla Souza · Professora</figcaption></figure>
+        </div>
+        <p class="nota-exemplo">Depoimentos ilustrativos — no seu site entram as avaliações reais dos seus clientes.</p>
+      </div>
+    </section>
+
+    <!-- Dúvidas -->
+    <section class="section" id="duvidas">
+      <div class="container narrow">
+        <div class="head center reveal">
+          <span class="eyebrow">Dúvidas</span>
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>O plano grátis tem prazo de validade?</summary><p>Não! Você pode usar o Aurora grátis pelo tempo que quiser, sem cartão de crédito.</p></details>
+          <details><summary>É seguro conectar minhas contas?</summary><p>Sim. Usamos criptografia de ponta a ponta e conexões oficiais com os bancos. Nunca armazenamos sua senha.</p></details>
+          <details><summary>Preciso entender de finanças?</summary><p>Não. O Aurora foi feito para ser simples: você conecta, e ele mostra tudo de forma fácil de entender.</p></details>
+          <details><summary>Posso cancelar quando quiser?</summary><p>Sim, o cancelamento é imediato e sem burocracia, direto no app.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="cta">
+      <div class="container cta-inner reveal">
+        <h2>Comece a organizar seu dinheiro hoje</h2>
+        <p>Crie sua conta grátis e veja a diferença no primeiro mês.</p>
+        <a href="#planos" class="btn btn-light">Criar conta grátis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-dot"></span> Aurora</a>
+        <p class="footer-desc">Controle financeiro simples para pessoas e famílias.</p>
+      </div>
+      <div><h4>Produto</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#">Sobre</a></li><li><a href="#">Blog</a></li><li><a href="#">Contato</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Termos</a></li><li><a href="#">Privacidade</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Aurora — Protótipo demonstrativo, conteúdo fictício.</span>
+      <span>Site criado por Douglas Web</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="70e1bc62-4878-4b27-bf0c-c831317f762c" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -1,0 +1,24 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/blog-ia/images/uploads"
+
+locale: "pt"
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Descrição", name: "description", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: "Categoria", name: "categoria", widget: "string" }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Imagem", name: "image", widget: "string", required: false, default: "/blog-ia/images/og-default.svg" }
+      - { label: "Autor", name: "author", widget: "string", default: "Douglas Web" }
+      - { label: "Conteúdo", name: "body", widget: "markdown" }

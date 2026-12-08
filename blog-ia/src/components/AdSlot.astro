@@ -1,0 +1,46 @@
+---
+interface Props {
+  id: string;
+  formato?: 'horizontal' | 'retangulo' | 'vertical';
+  class?: string;
+}
+
+const { id, formato = 'horizontal', class: className = '' } = Astro.props;
+const ADSENSE_CLIENT = 'ca-pub-3527201393273008'; // configure seu ID do AdSense
+const minH = {
+  horizontal: 'min-h-[120px] md:min-h-[90px]',
+  retangulo: 'min-h-[280px]',
+  vertical: 'min-h-[600px]'
+}[formato];
+---
+
+<aside class:list={['ad-slot my-8', className]} aria-label="Espaço publicitário">
+  <!-- adsense aqui -->
+  <div class:list={['flex w-full items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-100/70 px-4 py-3 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400', minH]} data-ad-slot={id} data-ad-format={formato} data-ad-client={ADSENSE_CLIENT}>
+    <div>
+      <p class="font-semibold uppercase tracking-wide">Publicidade</p>
+      <p class="mt-1">Espaço reservado ao AdSense ({formato}).</p>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // lazy-load: ativa apenas quando slot entra na viewport e consentimento existe
+  const slots = document.querySelectorAll('.ad-slot [data-ad-slot]');
+  if ('IntersectionObserver' in window && slots.length) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.getAttribute('data-ad-loaded')) return;
+        const consent = localStorage.getItem('blog-ia-cookie-consent');
+        if (consent === 'accepted') {
+          el.setAttribute('data-ad-loaded', 'true');
+          // window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.push({});
+        }
+        obs.unobserve(el);
+      });
+    }, { rootMargin: '200px' });
+    slots.forEach((s) => obs.observe(s));
+  }
+</script>

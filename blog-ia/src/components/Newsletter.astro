@@ -1,0 +1,18 @@
+---
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+
+<section class:list={['card p-6 md:p-8', compact && 'p-5']}>
+  <p class="pill">Newsletter</p>
+  <h2 class:list={['mt-3 font-display font-bold', compact ? 'text-xl' : 'text-2xl md:text-3xl']}>Receba insights práticos de IA</h2>
+  <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">Uma curadoria objetiva sobre ferramentas, tutoriais e tendências. Sem spam — você pode sair quando quiser.</p>
+  <form name="newsletter-blog-ia" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-5 flex flex-col gap-3 sm:flex-row">
+    <input type="hidden" name="form-name" value="newsletter-blog-ia" />
+    <p class="hidden"><label>Não preencha: <input name="bot-field" /></label></p>
+    <label class="sr-only" for="newsletter-email">E-mail</label>
+    <input id="newsletter-email" name="email" type="email" required placeholder="seu@email.com" class="input sm:flex-1" />
+    <button type="submit" class="btn-primary">Quero receber</button>
+  </form>
+  <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Ao se inscrever, você concorda com nossa <a href={`${import.meta.env.BASE_URL}/privacidade`} class="text-brand-600 underline dark:text-brand-400">Política de Privacidade</a>.</p>
+</section>
