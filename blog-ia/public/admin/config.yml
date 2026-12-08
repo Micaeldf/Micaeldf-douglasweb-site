@@ -2,7 +2,7 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "public/images/uploads"
+media_folder: "blog-ia/public/images/uploads"
 public_folder: "/blog-ia/images/uploads"
 
 locale: "pt"
@@ -10,7 +10,7 @@ locale: "pt"
 collections:
   - name: "blog"
     label: "Blog"
-    folder: "src/content/blog"
+    folder: "blog-ia/src/content/blog"
     create: true
     slug: "{{slug}}"
     fields:
