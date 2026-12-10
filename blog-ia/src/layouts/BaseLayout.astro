@@ -31,6 +31,8 @@ const fullImage = image.startsWith('http') ? image : new URL(image, site).href;
 <html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google-adsense-account" content="ca-pub-3527201393273008" />
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3527201393273008" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -74,7 +76,7 @@ const fullImage = image.startsWith('http') ? image : new URL(image, site).href;
 
     <div id="cookie-banner" class="fixed bottom-4 left-1/2 z-[70] hidden w-[min(680px,calc(100%-2rem))] -translate-x-1/2 card p-5" role="dialog" aria-live="polite" aria-label="Consentimento de cookies">
       <p class="font-semibold">Cookies e privacidade</p>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Usamos cookies essenciais para lembrar suas preferências. Cookies de publicidade só serão carregados com seu aceite.</p>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Usamos cookies essenciais para lembrar suas preferências. Você pode aceitar ou recusar cookies de publicidade.</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <button id="cookie-accept" class="btn-primary" type="button">Aceitar</button>
         <button id="cookie-reject" class="btn-ghost" type="button">Recusar</button>

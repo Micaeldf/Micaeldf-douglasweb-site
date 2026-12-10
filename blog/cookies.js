@@ -5,8 +5,9 @@
 
   var CHAVE = "dw-cookie-consent";
 
-  /* ID da conta AdSense. O script entra no <head> de todas as páginas do blog,
-     mas só é carregado se o visitante aceitar cookies de publicidade. */
+  /* ID da conta AdSense. O script do Google ja vem no <head> de todas as
+     paginas; aqui cuidamos do aviso de cookies e do push dos blocos <ins>
+     do blog, que so sao ativados se o visitante aceitar publicidade. */
   var ADSENSE_CLIENT = "ca-pub-3527201393273008";
 
   var scriptAtual = document.currentScript;
@@ -66,7 +67,9 @@
   function carregarAds(registro) {
     if (!ADSENSE_CLIENT || !registro || !registro.publicidade) return;
 
-    if (document.getElementById("dw-adsense")) {
+    /* O script do AdSense ja vem no <head> de todas as paginas; se ja estiver
+       presente, basta liberar os blocos <ins>. */
+    if (document.getElementById("dw-adsense") || document.querySelector('script[src*="adsbygoogle.js"]')) {
       ativarBlocos();
       return;
     }
@@ -91,7 +94,7 @@
 
     banner.innerHTML =
       '<h2 id="dw-cookie-titulo">Sobre os cookies</h2>' +
-      '<p>Cookies essenciais guardam apenas a sua escolha. Se você autorizar, o Google AdSense poderá usar cookies para exibir anúncios personalizados. Sem autorização, nada de publicidade é carregado.</p>' +
+      '<p>Cookies essenciais guardam apenas a sua escolha. Se você autorizar, o Google AdSense poderá usar cookies para exibir anúncios personalizados. Você pode mudar essa escolha quando quiser.</p>' +
       '<div class="cookie-opcoes" id="dw-cookie-opcoes" hidden>' +
         '<label><input type="checkbox" id="dw-cookie-publicidade" />' +
           '<span>Permitir cookies de publicidade' +
