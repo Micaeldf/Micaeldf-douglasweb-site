@@ -137,6 +137,12 @@
         opcoes.hidden = false;
         ajustar.textContent = "Salvar escolhas";
         banner.hidden = false;
+      },
+      fechar: function (registro) {
+        check.checked = !!(registro && registro.publicidade);
+        opcoes.hidden = true;
+        ajustar.textContent = "Ajustar";
+        banner.hidden = true;
       }
     };
   }
@@ -164,6 +170,7 @@
   });
 
   if (salvo) {
+    controle.fechar(salvo);
     carregarAds(salvo);
   }
 })();
